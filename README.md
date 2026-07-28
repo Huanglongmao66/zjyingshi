@@ -39,7 +39,7 @@
 
 1. 使用 Android Studio 最新稳定版打开项目
 2. 确保 Gradle 同步成功
-3. 配置 `local.properties` 中的 API Base URL
+3. Debug 模式默认连接本地后端 `http://10.0.2.2:8080`，如需修改请编辑 `app/build.gradle.kts` 中的 `BASE_URL`
 4. 连接设备或启动模拟器（API 28+）
 5. 点击 Run 运行
 

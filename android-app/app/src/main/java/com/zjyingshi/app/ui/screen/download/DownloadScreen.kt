@@ -6,6 +6,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -45,15 +47,30 @@ fun DownloadScreen(
                         supportingContent = {
                             Column {
                                 Text("${task.downloadedBytes.toFileSizeText()} / ${task.totalBytes.toFileSizeText()}")
+                                Spacer(modifier = Modifier.height(4.dp))
                                 LinearProgressIndicator(
                                     progress = { task.downloadedBytes.toPercent(task.totalBytes) / 100f },
-                                    modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
+                                    modifier = Modifier.fillMaxWidth()
                                 )
                             }
                         },
                         trailingContent = {
-                            IconButton(onClick = { viewModel.deleteTask(task.id) }) {
-                                Icon(Icons.Default.Delete, contentDescription = "删除")
+                            Row {
+                                when (task.taskStatus) {
+                                    DownloadViewModel.TASK_DOWNLOADING -> {
+                                        IconButton(onClick = { viewModel.pauseTask(task.id) }) {
+                                            Icon(Icons.Default.Pause, contentDescription = "暂停")
+                                        }
+                                    }
+                                    DownloadViewModel.TASK_PAUSED, DownloadViewModel.TASK_FAILED -> {
+                                        IconButton(onClick = { viewModel.resumeTask(task.id) }) {
+                                            Icon(Icons.Default.PlayArrow, contentDescription = "继续")
+                                        }
+                                    }
+                                }
+                                IconButton(onClick = { viewModel.deleteTask(task.id) }) {
+                                    Icon(Icons.Default.Delete, contentDescription = "删除")
+                                }
                             }
                         }
                     )

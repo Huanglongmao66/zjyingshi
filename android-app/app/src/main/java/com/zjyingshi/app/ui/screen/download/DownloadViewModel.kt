@@ -9,6 +9,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -26,16 +27,38 @@ class DownloadViewModel @Inject constructor(
 
     fun loadTasks() {
         viewModelScope.launch {
-            userPreferences.userId.collect { uid ->
-                val userId = uid ?: 0L
-                downloadRepository.observeLocalTasks(userId).collect { tasks ->
-                    _uiState.value = DownloadUiState(loading = false, tasks = tasks)
-                }
+            val userId = userPreferences.userId.first() ?: 0L
+            downloadRepository.observeLocalTasks(userId).collect { tasks ->
+                _uiState.value = DownloadUiState(loading = false, tasks = tasks)
             }
         }
     }
 
+    /** 暂停下载 */
+    fun pauseTask(taskId: Long) {
+        viewModelScope.launch {
+            downloadRepository.updateTaskStatus(taskId, TASK_PAUSED)
+        }
+    }
+
+    /** 恢复下载 */
+    fun resumeTask(taskId: Long) {
+        viewModelScope.launch {
+            downloadRepository.updateTaskStatus(taskId, TASK_DOWNLOADING)
+        }
+    }
+
+    /** 删除下载任务 */
     fun deleteTask(taskId: Long) {
-        viewModelScope.launch { downloadRepository.deleteTask(taskId) }
+        viewModelScope.launch {
+            downloadRepository.deleteTask(taskId)
+        }
+    }
+
+    companion object {
+        const val TASK_DOWNLOADING = 1
+        const val TASK_PAUSED = 2
+        const val TASK_COMPLETED = 3
+        const val TASK_FAILED = 4
     }
 }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -17,6 +18,7 @@ import com.zjyingshi.app.R
 import com.zjyingshi.app.ui.components.StatePage
 import com.zjyingshi.app.ui.navigation.ScreenRoute
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FavoriteScreen(
     navController: NavController,
@@ -43,6 +45,11 @@ fun FavoriteScreen(
                     ListItem(
                         headlineContent = { Text(item.title) },
                         supportingContent = { Text("${item.totalEpisodes}集 · ${item.rating}分") },
+                        trailingContent = {
+                            IconButton(onClick = { viewModel.removeFavorite(item.seriesId) }) {
+                                Icon(Icons.Default.Favorite, contentDescription = "取消收藏", tint = MaterialTheme.colorScheme.primary)
+                            }
+                        },
                         modifier = Modifier.clickable { navController.navigate(ScreenRoute.seriesDetail(item.seriesId)) }
                     )
                     HorizontalDivider()

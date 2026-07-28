@@ -40,4 +40,17 @@ class FavoriteViewModel @Inject constructor(
             }
         }
     }
+
+    /** 取消收藏 */
+    fun removeFavorite(seriesId: Long) {
+        viewModelScope.launch {
+            try {
+                favoriteRepository.removeFavorite(seriesId)
+                // 从列表中移除
+                _uiState.value = _uiState.value.copy(
+                    list = _uiState.value.list.filterNot { it.seriesId == seriesId }
+                )
+            } catch (_: Exception) { /* 忽略 */ }
+        }
+    }
 }
