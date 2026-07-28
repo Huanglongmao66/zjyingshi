@@ -1,5 +1,6 @@
 package com.zjyingshi.app.ui.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -18,37 +19,44 @@ import com.zjyingshi.app.util.toDurationText
 fun EpisodeItem(
     episode: Episode,
     progress: Float = 0f,
-    onClick: (Long) -> Unit,
+    onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Row(
+    Column(
         modifier = modifier
             .fillMaxWidth()
-            .height(56.dp)
-            .padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .clickable { onClick() }
     ) {
-        Text(
-            text = "第${episode.episodeNumber}集",
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.width(72.dp)
-        )
-        Text(
-            text = episode.title ?: "",
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.weight(1f)
-        )
-        Text(
-            text = episode.duration.toDurationText(),
-            style = MaterialTheme.typography.labelSmall
-        )
-    }
-    if (progress > 0f && progress < 1f) {
-        LinearProgressIndicator(
-            progress = progress,
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-        )
+                .height(56.dp)
+                .padding(horizontal = 16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "第${episode.episodeNumber}集",
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.width(72.dp)
+            )
+            Text(
+                text = episode.title ?: "",
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.weight(1f)
+            )
+            Text(
+                text = episode.duration.toDurationText(),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        }
+        if (progress > 0f && progress < 1f) {
+            LinearProgressIndicator(
+                progress = { progress },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp)
+            )
+        }
     }
 }
