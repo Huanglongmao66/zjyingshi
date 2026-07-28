@@ -88,7 +88,7 @@ fun SeriesDetailScreen(
             items(detail.episodes) { episode ->
                 EpisodeItem(
                     episode = episode,
-                    onClick = { navController.navigate(ScreenRoute.player(episode.episodeId)) }
+                    onClick = { navController.navigate(ScreenRoute.player(detail.seriesId, episode.episodeId)) }
                 )
                 HorizontalDivider(modifier = Modifier.padding(horizontal = 16.dp))
             }

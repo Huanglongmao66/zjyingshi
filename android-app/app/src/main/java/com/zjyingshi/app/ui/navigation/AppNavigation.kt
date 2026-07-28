@@ -91,7 +91,10 @@ fun AppNavigation() {
             ) { SeriesDetailScreen(navController) }
             composable(
                 ScreenRoute.PLAYER,
-                arguments = listOf(navArgument("episodeId") { type = NavType.LongType })
+                arguments = listOf(
+                    navArgument("seriesId") { type = NavType.LongType },
+                    navArgument("episodeId") { type = NavType.LongType }
+                )
             ) { PlayerScreen(navController) }
             composable(ScreenRoute.SETTINGS) { SettingsScreen(navController) }
             composable(ScreenRoute.DOWNLOADS) { DownloadScreen(navController) }
