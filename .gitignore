@@ -54,3 +54,6 @@ key.properties
 
 # ===== 文档产物 =====
 *.pdf
+
+# ===== 测试截图 =====
+screenshots/

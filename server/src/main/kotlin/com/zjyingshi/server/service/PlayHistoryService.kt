@@ -108,7 +108,7 @@ class PlayHistoryService(
      */
     @Transactional
     fun batchDeleteHistory(userId: Long, historyIds: List<Long>) {
-        playHistoryRepository.deleteAllByIdInBatch(
+        playHistoryRepository.deleteAllInBatch(
             playHistoryRepository.findAllById(historyIds)
                 .filter { it.userId == userId }
         )

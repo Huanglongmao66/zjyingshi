@@ -3,6 +3,7 @@ package com.zjyingshi.app.ui.navigation
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Category
+import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
@@ -31,6 +32,8 @@ import com.zjyingshi.app.ui.screen.player.PlayerScreen
 import com.zjyingshi.app.ui.screen.profile.ProfileScreen
 import com.zjyingshi.app.ui.screen.search.SearchScreen
 import com.zjyingshi.app.ui.screen.settings.SettingsScreen
+import com.zjyingshi.app.ui.screen.spider.SpiderPlayerScreen
+import com.zjyingshi.app.ui.screen.spider.SpiderScreen
 
 /** 底部导航Tab项 */
 data class BottomItem(val route: String, val labelRes: Int, val icon: androidx.compose.ui.graphics.vector.ImageVector)
@@ -38,6 +41,7 @@ data class BottomItem(val route: String, val labelRes: Int, val icon: androidx.c
 val bottomItems = listOf(
     BottomItem(ScreenRoute.HOME, R.string.tab_home, Icons.Default.Home),
     BottomItem(ScreenRoute.CATEGORY, R.string.tab_category, Icons.Default.Category),
+    BottomItem(ScreenRoute.SPIDER, R.string.tab_spider, Icons.Default.Explore),
     BottomItem(ScreenRoute.PROFILE, R.string.tab_profile, Icons.Default.Person)
 )
 
@@ -50,7 +54,7 @@ fun AppNavigation() {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
 
-    val showBottomBar = currentRoute in listOf(ScreenRoute.HOME, ScreenRoute.CATEGORY, ScreenRoute.PROFILE)
+    val showBottomBar = currentRoute in listOf(ScreenRoute.HOME, ScreenRoute.CATEGORY, ScreenRoute.SPIDER, ScreenRoute.PROFILE)
 
     Scaffold(
         bottomBar = {
@@ -83,6 +87,7 @@ fun AppNavigation() {
         ) {
             composable(ScreenRoute.HOME) { HomeScreen(navController) }
             composable(ScreenRoute.CATEGORY) { CategoryScreen(navController) }
+            composable(ScreenRoute.SPIDER) { SpiderScreen(navController) }
             composable(ScreenRoute.PROFILE) { ProfileScreen(navController) }
             composable(ScreenRoute.SEARCH) { SearchScreen(navController) }
             composable(
@@ -100,6 +105,13 @@ fun AppNavigation() {
             composable(ScreenRoute.DOWNLOADS) { DownloadScreen(navController) }
             composable(ScreenRoute.HISTORY) { HistoryScreen(navController) }
             composable(ScreenRoute.FAVORITES) { FavoriteScreen(navController) }
+            composable(
+                ScreenRoute.SPIDER_PLAYER,
+                arguments = listOf(
+                    navArgument("videoUrl") { type = NavType.StringType },
+                    navArgument("title") { type = NavType.StringType }
+                )
+            ) { SpiderPlayerScreen(navController) }
         }
     }
 }

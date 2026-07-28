@@ -6,27 +6,23 @@ import com.zjyingshi.server.dto.request.UserConfigUpdateRequest
 import com.zjyingshi.server.dto.response.UserConfigResponse
 import com.zjyingshi.server.entity.UserConfig
 import com.zjyingshi.server.repository.UserConfigRepository
+import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.data.redis.core.RedisTemplate
 import org.springframework.stereotype.Service
 import org.springframework.transaction.annotation.Transactional
-import java.time.Duration
 
-/**
- * 用户配置服务
- */
 @Service
 class UserConfigService(
     private val userConfigRepository: UserConfigRepository,
-    private val redisTemplate: RedisTemplate<String, Any>
+    @Autowired(required = false) private val redisTemplate: RedisTemplate<String, Any>?
 ) {
-    /**
-     * 获取用户配置（优先读缓存）
-     */
     fun getConfig(userId: Long): UserConfigResponse {
-        val cacheKey = RedisKeyConfig.userConfigKey(userId)
-        val cached = redisTemplate.opsForValue().get(cacheKey)
-        if (cached is UserConfigResponse) {
-            return cached
+        redisTemplate?.let {
+            val cacheKey = RedisKeyConfig.userConfigKey(userId)
+            val cached = it.opsForValue().get(cacheKey)
+            if (cached is UserConfigResponse) {
+                return cached
+            }
         }
 
         val config = userConfigRepository.findByUserId(userId)
@@ -39,14 +35,12 @@ class UserConfigService(
             muteDefault = config.muteDefault
         )
 
-        // 写入缓存
-        redisTemplate.opsForValue().set(cacheKey, response)
+        redisTemplate?.let {
+            it.opsForValue().set(RedisKeyConfig.userConfigKey(userId), response)
+        }
         return response
     }
 
-    /**
-     * 更新用户配置（写后删除缓存）
-     */
     @Transactional
     fun updateConfig(userId: Long, request: UserConfigUpdateRequest): UserConfigResponse {
         val config = userConfigRepository.findByUserId(userId)
@@ -59,8 +53,7 @@ class UserConfigService(
 
         userConfigRepository.save(config)
 
-        // 写后删除缓存
-        redisTemplate.delete(RedisKeyConfig.userConfigKey(userId))
+        redisTemplate?.delete(RedisKeyConfig.userConfigKey(userId))
 
         return UserConfigResponse(
             playSpeed = config.playSpeed,
@@ -70,9 +63,6 @@ class UserConfigService(
         )
     }
 
-    /**
-     * 创建默认配置
-     */
     private fun createDefaultConfig(userId: Long): UserConfig {
         val config = UserConfig(userId = userId)
         return userConfigRepository.save(config)

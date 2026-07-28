@@ -33,6 +33,9 @@ dependencies {
     implementation("org.jetbrains.kotlin:kotlin-reflect")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.7.3")
     
+    // Jsoup HTML 解析（视频源爬虫）
+    implementation("org.jsoup:jsoup:1.17.2")
+
     // 测试
     testImplementation("org.springframework.boot:spring-boot-starter-test")
 }

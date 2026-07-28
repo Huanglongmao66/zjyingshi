@@ -3,6 +3,7 @@
     <string name="tab_home">首页</string>
     <string name="tab_category">分类</string>
     <string name="tab_profile">我的</string>
+    <string name="tab_spider">发现</string>
     <string name="search_hint">搜索剧集、电影…</string>
     <string name="state_loading">加载中…</string>
     <string name="state_empty">暂无内容</string>

@@ -5,7 +5,9 @@ import android.net.Uri
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MediaMetadata
 import androidx.media3.common.Player
+import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -31,12 +33,20 @@ class PlayerManager @Inject constructor(
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private var progressJob: Job? = null
 
+    /** HTTP 数据源工厂（支持自定义请求头） */
+    private val httpDataSourceFactory = DefaultHttpDataSource.Factory()
+        .setUserAgent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36")
+        .setConnectTimeoutMs(15000)
+        .setReadTimeoutMs(30000)
+
     /** ExoPlayer 实例 */
     private val _player: ExoPlayer by lazy {
-        ExoPlayer.Builder(context).build().apply {
-            playWhenReady = false
-            addListener(playerListener)
-        }
+        ExoPlayer.Builder(context)
+            .setMediaSourceFactory(DefaultMediaSourceFactory(context).setDataSourceFactory(httpDataSourceFactory))
+            .build().apply {
+                playWhenReady = false
+                addListener(playerListener)
+            }
     }
 
     val player: ExoPlayer get() = _player
@@ -98,8 +108,15 @@ class PlayerManager @Inject constructor(
      * 播放视频
      * @param url 视频地址
      * @param title 视频标题
+     * @param headers 自定义请求头（如 Referer）
      */
-    fun play(url: String, title: String? = null) {
+    fun play(url: String, title: String? = null, headers: Map<String, String>? = null) {
+        // 设置自定义请求头（如 Bilibili 的 Referer）
+        if (headers != null) {
+            httpDataSourceFactory.setDefaultRequestProperties(headers)
+        } else {
+            httpDataSourceFactory.setDefaultRequestProperties(emptyMap())
+        }
         val mediaMetadata = MediaMetadata.Builder()
             .setTitle(title ?: "")
             .build()

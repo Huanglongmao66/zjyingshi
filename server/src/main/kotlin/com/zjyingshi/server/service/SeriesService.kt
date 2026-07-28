@@ -7,31 +7,30 @@ import com.zjyingshi.server.dto.response.*
 import com.zjyingshi.server.repository.EpisodeRepository
 import com.zjyingshi.server.repository.FavoriteRepository
 import com.zjyingshi.server.repository.SeriesRepository
+import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.data.domain.PageRequest
 import org.springframework.data.domain.Sort
 import org.springframework.data.redis.core.RedisTemplate
+import org.springframework.data.redis.serializer.SerializationException
 import org.springframework.stereotype.Service
 
-/**
- * 剧集服务
- * 处理首页推荐、分类浏览、搜索、详情等业务
- */
 @Service
 class SeriesService(
     private val seriesRepository: SeriesRepository,
     private val episodeRepository: EpisodeRepository,
     private val favoriteRepository: FavoriteRepository,
-    private val redisTemplate: RedisTemplate<String, Any>
+    @Autowired(required = false) private val redisTemplate: RedisTemplate<String, Any>?
 ) {
-    /**
-     * 首页推荐（热门 + 最新 + 推荐）
-     */
     fun getHomeRecommend(): HomeRecommendResponse {
-        // 尝试读缓存
-        val cacheKey = RedisKeyConfig.HOME_RECOMMEND
-        val cached = redisTemplate.opsForValue().get(cacheKey)
-        if (cached is HomeRecommendResponse) {
-            return cached
+        try {
+            redisTemplate?.let {
+                val cacheKey = RedisKeyConfig.HOME_RECOMMEND
+                val cached = it.opsForValue().get(cacheKey)
+                if (cached is HomeRecommendResponse) {
+                    return cached
+                }
+            }
+        } catch (_: Exception) {
         }
 
         val pageable = PageRequest.of(0, 10)
@@ -43,13 +42,16 @@ class SeriesService(
             .findByStatusAndIsNew(AppConstants.CONTENT_STATUS_ONLINE, 1, pageable)
             .map { it.toResponse() }
 
-        // 推荐列表一期复用热门数据
         val recommendList = hotList.take(5)
 
         val response = HomeRecommendResponse(hotList, newList, recommendList)
 
-        // 写入缓存
-        redisTemplate.opsForValue().set(cacheKey, response)
+        try {
+            redisTemplate?.let {
+                it.opsForValue().set(RedisKeyConfig.HOME_RECOMMEND, response)
+            }
+        } catch (_: Exception) {
+        }
         return response
     }
 

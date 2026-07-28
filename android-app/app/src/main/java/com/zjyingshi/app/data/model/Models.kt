@@ -109,3 +109,39 @@ data class PageResponse<T>(
     val size: Int = 20,
     val list: List<T> = emptyList()
 )
+
+// ========== 视频源（Spider）数据模型 ==========
+
+/** 视频源分类 */
+@Serializable
+data class SpiderCategory(
+    val typeId: String,
+    val typeName: String
+)
+
+/** 视频源视频列表项 */
+@Serializable
+data class SpiderVideo(
+    val vodId: String,
+    val vodPic: String = "",
+    val vodName: String = "",
+    val vodRemarks: String = ""
+)
+
+/** 视频源详情 */
+@Serializable
+data class SpiderDetail(
+    val vodId: String,
+    val vodName: String = "",
+    val vodPic: String = "",
+    val typeName: String = "",
+    val vodContent: String = "",
+    val playUrl: String = ""
+)
+
+/** 视频源播放地址 */
+@Serializable
+data class SpiderPlayUrl(
+    val playUrl: String = "",
+    val referer: String = ""
+)

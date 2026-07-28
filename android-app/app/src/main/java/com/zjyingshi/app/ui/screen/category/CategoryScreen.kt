@@ -21,15 +21,19 @@ fun CategoryScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     Column(modifier = Modifier.fillMaxSize()) {
-        ScrollableTabRow(
-            selectedTabIndex = uiState.categories.indexOfFirst { it.categoryId == uiState.selectedCategoryId }.coerceAtLeast(0)
-        ) {
-            uiState.categories.forEach { category ->
-                Tab(
-                    selected = category.categoryId == uiState.selectedCategoryId,
-                    onClick = { viewModel.selectCategory(category.categoryId) },
-                    text = { Text(category.name) }
-                )
+        // 仅在分类列表加载完成后再渲染 TabRow，避免 ScrollableTabRow 在 selectedTabIndex=0
+        // 但 tabList 为空时抛出 IndexOutOfBoundsException
+        if (uiState.categories.isNotEmpty()) {
+            ScrollableTabRow(
+                selectedTabIndex = uiState.categories.indexOfFirst { it.categoryId == uiState.selectedCategoryId }.coerceAtLeast(0)
+            ) {
+                uiState.categories.forEach { category ->
+                    Tab(
+                        selected = category.categoryId == uiState.selectedCategoryId,
+                        onClick = { viewModel.selectCategory(category.categoryId) },
+                        text = { Text(category.name) }
+                    )
+                }
             }
         }
         if (uiState.loading) {

@@ -98,6 +98,40 @@ interface ZjyApiService {
     /** 同步下载任务 */
     @POST("download/sync")
     suspend fun syncDownload(@Body request: DownloadSyncRequest): ApiResponse<Unit>
+
+    // ========== 视频源（Spider）模块 ==========
+
+    /** 获取视频源分类列表 */
+    @GET("spider/categories")
+    suspend fun getSpiderCategories(
+        @Query("url") url: String = "https://madou.club"
+    ): ApiResponse<List<SpiderCategory>>
+
+    /** 获取视频源分类视频列表 */
+    @GET("spider/list")
+    suspend fun getSpiderVideoList(
+        @Query("url") url: String,
+        @Query("page") page: Int = 1
+    ): ApiResponse<List<SpiderVideo>>
+
+    /** 获取视频源详情 */
+    @GET("spider/detail")
+    suspend fun getSpiderDetail(
+        @Query("url") url: String
+    ): ApiResponse<SpiderDetail>
+
+    /** 获取播放地址 */
+    @GET("spider/play")
+    suspend fun getSpiderPlayUrl(
+        @Query("url") url: String
+    ): ApiResponse<SpiderPlayUrl>
+
+    /** 搜索视频源 */
+    @GET("spider/search")
+    suspend fun searchSpider(
+        @Query("keyword") keyword: String,
+        @Query("page") page: Int = 1
+    ): ApiResponse<List<SpiderVideo>>
 }
 
 // ========== 请求体定义 ==========

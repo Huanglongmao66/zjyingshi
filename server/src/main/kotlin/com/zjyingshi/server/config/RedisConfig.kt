@@ -37,10 +37,10 @@ class RedisConfig {
             .registerModule(JavaTimeModule())
             .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
             .setVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.ANY)
-            .activateDefaultTyping(
-                objectMapper.polymorphicTypeValidator,
-                ObjectMapper.DefaultTyping.NON_FINAL
-            )
+        objectMapper.activateDefaultTyping(
+            objectMapper.polymorphicTypeValidator,
+            ObjectMapper.DefaultTyping.NON_FINAL
+        )
 
         val jacksonSerializer = GenericJackson2JsonRedisSerializer(objectMapper)
 
