@@ -52,7 +52,7 @@ class DownloadService : Service() {
     private val tasks = ConcurrentHashMap<Long, DownloadJob>()
 
     private val _progressUpdates = MutableStateFlow<Map<Long, DownloadProgress>>(emptyMap())
-    val progressUpdates: StateFlow<Map<Long, DownloadProgress>> = _progressUpdates.asStateFlow()
+    internal val progressUpdates: StateFlow<Map<Long, DownloadProgress>> = _progressUpdates.asStateFlow()
 
     companion object {
         private const val CHANNEL_ID = "zjy_download_channel"
