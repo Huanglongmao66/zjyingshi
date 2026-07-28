@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">追剧影视</string>
+    <string name="tab_home">首页</string>
+    <string name="tab_category">分类</string>
+    <string name="tab_profile">我的</string>
+    <string name="search_hint">搜索剧集、电影…</string>
+    <string name="state_loading">加载中…</string>
+    <string name="state_empty">暂无内容</string>
+    <string name="state_error">网络异常，点击重试</string>
+    <string name="action_retry">重试</string>
+    <string name="action_continue_play">继续播放</string>
+    <string name="action_favorite">收藏</string>
+    <string name="action_unfavorite">取消收藏</string>
+    <string name="action_download">下载</string>
+    <string name="action_delete">删除</string>
+    <string name="settings_play_speed">默认倍速</string>
+    <string name="settings_quality">默认画质</string>
+    <string name="settings_auto_play">自动播放</string>
+    <string name="settings_mute">默认静音</string>
+    <string name="settings_clear_cache">清理缓存</string>
+    <string name="settings_about">关于</string>
+    <string name="settings_user_agreement">用户协议</string>
+    <string name="settings_privacy_policy">隐私政策</string>
+    <string name="menu_history">播放历史</string>
+    <string name="menu_favorites">我的收藏</string>
+    <string name="menu_downloads">下载管理</string>
+    <string name="menu_settings">设置</string>
+</resources>
