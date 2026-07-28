@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 品牌主色 -->
+    <color name="brand_primary">#FFE53935</color>
+    <color name="brand_primary_dark">#FFC62828</color>
+    <color name="brand_secondary">#FFFF8A80</color>
+
+    <!-- 深色背景 -->
+    <color name="bg_dark">#FF0F0F0F</color>
+    <color name="bg_surface">#FF1C1C1C</color>
+
+    <!-- 白色 -->
+    <color name="white">#FFFFFFFF</color>
+    <color name="white_70">#B3FFFFFF</color>
+
+    <!-- 黑色 -->
+    <color name="black">#FF000000</color>
+    <color name="black_50">#80000000</color>
+
+    <!-- 透明 -->
+    <color name="transparent">#00000000</color>
+    <color name="transparent_60">#99000000</color>
+
+    <!-- 常用灰阶 -->
+    <color name="gray_light">#FFE0E0E0</color>
+    <color name="gray">#FF888888</color>
+    <color name="gray_dark">#FF444444</color>
+</resources>

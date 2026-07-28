@@ -1,7 +1,13 @@
 <resources>
-    <style name="Theme.Zjyingshi" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.Zjyingshi" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowBackground">@color/bg_dark</item>
+    </style>
+
+    <!-- 启动屏主题 -->
+    <style name="Theme.Zjyingshi.Splash" parent="Theme.Zjyingshi">
+        <item name="android:windowBackground">@color/bg_dark</item>
     </style>
 </resources>

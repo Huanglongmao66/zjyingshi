@@ -1,0 +1,56 @@
+# ===== 通用 =====
+*.log
+*.tmp
+*.swp
+*.bak
+.DS_Store
+Thumbs.db
+
+# ===== IDE =====
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.code-workspace
+.project
+.classpath
+.settings/
+
+# ===== 后端 (server) =====
+server/build/
+server/.gradle/
+server/out/
+server/bin/
+server/target/
+*.class
+
+# ===== Android (android-app) =====
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/captures/
+android-app/.cxx/
+android-app/local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.keystore
+*.jks
+key.properties
+
+# ===== Gradle Wrapper =====
+!gradle/wrapper/gradle-wrapper.jar
+!gradle/wrapper/gradle-wrapper.properties
+!gradlew
+!gradlew.bat
+
+# ===== 敏感配置 =====
+**/application-local.yml
+**/application-secret.yml
+**/google-services.json
+**/signing.properties
+
+# ===== 文档产物 =====
+*.pdf
