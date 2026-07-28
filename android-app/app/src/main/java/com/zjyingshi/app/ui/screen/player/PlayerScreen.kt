@@ -20,8 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.media3.ui.PlayerView
 import androidx.navigation.NavController
 import com.zjyingshi.app.player.PlayerManager
@@ -39,21 +38,12 @@ fun PlayerScreen(
     val uiState by viewModel.uiState.collectAsState()
     val configuration = LocalConfiguration.current
     val isLandscape = configuration.screenWidthDp > configuration.screenHeightDp
-    val lifecycleOwner = LocalLifecycleOwner.current
 
     // 从ViewModel获取PlayerManager并绑定
     val playerManager = viewModel.getPlayerManager()
 
-    DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event ->
-            when (event) {
-                Lifecycle.Event.ON_PAUSE -> viewModel.onPageDestroy()
-                Lifecycle.Event.ON_RESUME -> { }
-                else -> {}
-            }
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
+        viewModel.onPageDestroy()
     }
 
     Box(modifier = Modifier.fillMaxSize().background(Color.Black)) {
