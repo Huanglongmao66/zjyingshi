@@ -187,7 +187,7 @@ class PlayerManager @Inject constructor(
         progressJob = scope.launch {
             while (isActive && _player.isPlaying) {
                 _currentPosition.value = _player.currentPosition
-                _bufferPosition.value = _player.bufferPosition
+                _bufferPosition.value = _player.bufferedPosition
                 _duration.value = _player.duration.coerceAtLeast(0L)
                 delay(250L)
             }

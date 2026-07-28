@@ -6,6 +6,7 @@ import com.zjyingshi.app.data.model.PageResponse
 import com.zjyingshi.app.data.model.PlayHistoryItem
 import com.zjyingshi.app.data.network.ApiResponse
 import com.zjyingshi.app.data.network.HistorySyncRequest
+import com.zjyingshi.app.data.network.HistorySyncResponse
 import com.zjyingshi.app.data.network.ZjyApiService
 import com.zjyingshi.app.data.network.BatchDeleteRequest
 import com.zjyingshi.app.data.datastore.UserPreferences
@@ -26,7 +27,7 @@ class PlayHistoryRepository @Inject constructor(
     suspend fun syncProgress(
         seriesId: Long, episodeId: Long, progressSeconds: Int,
         durationSeconds: Int, isFinished: Boolean
-    ): ApiResponse<Unit> {
+    ): ApiResponse<HistorySyncResponse> {
         val request = HistorySyncRequest(seriesId, episodeId, progressSeconds, durationSeconds, isFinished)
         return api.syncHistory(request)
     }

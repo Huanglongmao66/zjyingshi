@@ -136,7 +136,7 @@ class DownloadService : Service() {
 
     private fun handlePause(intent: Intent) {
         val taskId = intent.getLongExtra(EXTRA_TASK_ID, 0L)
-        tasks[taskId]?.cancel()
+        tasks[taskId]?.job?.cancel()
         tasks.remove(taskId)
         serviceScope.launch {
             downloadTaskDao.updateStatus(taskId, 2)
@@ -145,7 +145,7 @@ class DownloadService : Service() {
 
     private fun handleCancel(intent: Intent) {
         val taskId = intent.getLongExtra(EXTRA_TASK_ID, 0L)
-        tasks[taskId]?.cancel()
+        tasks[taskId]?.job?.cancel()
         tasks.remove(taskId)
         serviceScope.launch {
             downloadTaskDao.deleteById(taskId)
@@ -184,7 +184,8 @@ class DownloadService : Service() {
                         var downloaded = 0L
                         var lastProgress = 0
 
-                        while (input.read(buffer).also { it > 0 }.let { bytesRead ->
+                        var bytesRead = input.read(buffer)
+                        while (bytesRead > 0) {
                             output.write(buffer, 0, bytesRead)
                             downloaded += bytesRead
 
@@ -201,7 +202,8 @@ class DownloadService : Service() {
                                     (taskId to DownloadProgress(taskId, downloaded, totalBytes, progress))
                                 downloadTaskDao.updateStatus(taskId, 1)
                             }
-                        } > 0)
+                            bytesRead = input.read(buffer)
+                        }
 
                         // 下载完成
                         updateTaskComplete(taskId, outputFile.absolutePath, downloaded, totalBytes)
@@ -286,5 +288,5 @@ class DownloadService : Service() {
     }
 
     private data class DownloadJob(val job: Job)
-    private data class DownloadProgress(val taskId: Long, val downloaded: Long, val total: Long, val progress: Int)
+    internal data class DownloadProgress(val taskId: Long, val downloaded: Long, val total: Long, val progress: Int)
 }

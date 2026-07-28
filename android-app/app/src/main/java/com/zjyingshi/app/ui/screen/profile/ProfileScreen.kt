@@ -61,7 +61,7 @@ fun ProfileScreen(
                 }
             }
         }
-        HorizontalDivider()
+        Divider()
         // 菜单项
         ListItem(
             headlineContent = { Text(stringResource(R.string.menu_history)) },

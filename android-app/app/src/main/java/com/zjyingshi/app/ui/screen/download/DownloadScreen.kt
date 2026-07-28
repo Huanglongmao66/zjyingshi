@@ -20,6 +20,7 @@ import com.zjyingshi.app.ui.components.StatePage
 import com.zjyingshi.app.util.toFileSizeText
 import com.zjyingshi.app.util.toPercent
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DownloadScreen(
     navController: NavController,
@@ -49,7 +50,7 @@ fun DownloadScreen(
                                 Text("${task.downloadedBytes.toFileSizeText()} / ${task.totalBytes.toFileSizeText()}")
                                 Spacer(modifier = Modifier.height(4.dp))
                                 LinearProgressIndicator(
-                                    progress = { task.downloadedBytes.toPercent(task.totalBytes) / 100f },
+                                    progress = task.downloadedBytes.toPercent(task.totalBytes) / 100f,
                                     modifier = Modifier.fillMaxWidth()
                                 )
                             }
@@ -74,7 +75,7 @@ fun DownloadScreen(
                             }
                         }
                     )
-                    HorizontalDivider()
+                    Divider()
                 }
             }
         }

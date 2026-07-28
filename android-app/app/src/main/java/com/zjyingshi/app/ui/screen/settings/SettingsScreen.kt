@@ -12,6 +12,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
 import com.zjyingshi.app.R
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsScreen(
     navController: NavController,
@@ -43,7 +44,7 @@ fun SettingsScreen(
                     }
                 }
             )
-            HorizontalDivider()
+            Divider()
             // 默认画质
             ListItem(
                 headlineContent = { Text(stringResource(R.string.settings_quality)) },
@@ -55,19 +56,19 @@ fun SettingsScreen(
                     }
                 }
             )
-            HorizontalDivider()
+            Divider()
             // 自动播放
             ListItem(
                 headlineContent = { Text(stringResource(R.string.settings_auto_play)) },
                 trailingContent = { Switch(checked = uiState.autoPlay, onCheckedChange = { viewModel.setAutoPlay(it) }) }
             )
-            HorizontalDivider()
+            Divider()
             // 默认静音
             ListItem(
                 headlineContent = { Text(stringResource(R.string.settings_mute)) },
                 trailingContent = { Switch(checked = uiState.muteDefault, onCheckedChange = { viewModel.setMuteDefault(it) }) }
             )
-            HorizontalDivider()
+            Divider()
             // 关于
             ListItem(
                 headlineContent = { Text(stringResource(R.string.settings_about)) },

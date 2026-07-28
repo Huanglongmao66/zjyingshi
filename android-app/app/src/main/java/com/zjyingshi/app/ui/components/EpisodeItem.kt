@@ -52,7 +52,7 @@ fun EpisodeItem(
         }
         if (progress > 0f && progress < 1f) {
             LinearProgressIndicator(
-                progress = { progress },
+                progress = progress,
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 16.dp)

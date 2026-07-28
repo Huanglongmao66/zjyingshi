@@ -52,7 +52,7 @@ fun FavoriteScreen(
                         },
                         modifier = Modifier.clickable { navController.navigate(ScreenRoute.seriesDetail(item.seriesId)) }
                     )
-                    HorizontalDivider()
+                    Divider()
                 }
             }
         }

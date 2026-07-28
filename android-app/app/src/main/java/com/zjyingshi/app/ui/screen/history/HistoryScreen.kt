@@ -65,7 +65,7 @@ fun HistoryScreen(
                             navController.navigate(ScreenRoute.player(item.seriesId, item.episodeId))
                         }
                     )
-                    HorizontalDivider()
+                    Divider()
                 }
             }
         }
