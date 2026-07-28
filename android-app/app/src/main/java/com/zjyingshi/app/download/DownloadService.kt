@@ -20,6 +20,7 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
@@ -226,11 +227,7 @@ class DownloadService : Service() {
     }
 
     private suspend fun updateTaskComplete(taskId: Long, path: String, downloaded: Long, total: Long) {
-        val userId = userPreferences.userId.let { flow ->
-            var uid = 0L
-            flow.collect { uid = it ?: 0L; return@collect }
-            uid
-        }
+        val userId = userPreferences.userId.first() ?: 0L
         val existing = downloadTaskDao.observeAll(userId)
         // 更新完成状态
         downloadTaskDao.upsert(

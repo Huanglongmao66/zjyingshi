@@ -4,6 +4,7 @@ import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.*
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -34,11 +35,7 @@ class UserPreferences @Inject constructor(
     val userId: Flow<Long?> = dataStore.data.map { it[KEY_USER_ID] }
     suspend fun setUserId(id: Long) = dataStore.edit { it[KEY_USER_ID] = id }
 
-    suspend fun getDeviceId(): String? = dataStore.data.map { it[KEY_DEVICE_ID] }.let { flow ->
-        var result: String? = null
-        flow.collect { result = it; return@collect }
-        result
-    }
+    suspend fun getDeviceId(): String? = dataStore.data.map { it[KEY_DEVICE_ID] }.first()
 
     /** 昵称 */
     val nickname: Flow<String?> = dataStore.data.map { it[KEY_NICKNAME] }

@@ -9,6 +9,7 @@ import com.zjyingshi.app.data.network.FavoriteRequest
 import com.zjyingshi.app.data.network.ZjyApiService
 import com.zjyingshi.app.data.datastore.UserPreferences
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -35,11 +36,7 @@ class FavoriteRepository @Inject constructor(
 
     /** 检查是否已收藏 */
     suspend fun isFavorite(seriesId: Long): Boolean {
-        val userId = prefs.userId.let { flow ->
-            var uid = 0L
-            flow.collect { uid = it ?: 0L; return@collect }
-            uid
-        }
+        val userId = prefs.userId.first() ?: 0L
         return dao.isFavorite(userId, seriesId) > 0
     }
 
@@ -47,11 +44,7 @@ class FavoriteRepository @Inject constructor(
     suspend fun saveLocalFavorite(
         seriesId: Long, title: String, coverUrl: String, totalEpisodes: Int, rating: Double
     ) {
-        val userId = prefs.userId.let { flow ->
-            var uid = 0L
-            flow.collect { uid = it ?: 0L; return@collect }
-            uid
-        }
+        val userId = prefs.userId.first() ?: 0L
         dao.insert(FavoriteEntity(
             userId = userId, seriesId = seriesId, title = title,
             coverUrl = coverUrl, totalEpisodes = totalEpisodes,

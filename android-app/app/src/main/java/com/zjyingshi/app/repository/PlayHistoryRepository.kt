@@ -11,6 +11,7 @@ import com.zjyingshi.app.data.network.ZjyApiService
 import com.zjyingshi.app.data.network.BatchDeleteRequest
 import com.zjyingshi.app.data.datastore.UserPreferences
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -47,11 +48,7 @@ class PlayHistoryRepository @Inject constructor(
         seriesId: Long, episodeId: Long, seriesTitle: String, episodeNumber: Int,
         coverUrl: String, progressSeconds: Int, durationSeconds: Int, isFinished: Boolean
     ) {
-        val userId = prefs.userId.let { flow ->
-            var uid = 0L
-            flow.collect { uid = it ?: 0L; return@collect }
-            uid
-        }
+        val userId = prefs.userId.first() ?: 0L
         dao.upsert(PlayHistoryEntity(
             userId = userId, seriesId = seriesId, episodeId = episodeId,
             seriesTitle = seriesTitle, episodeNumber = episodeNumber,

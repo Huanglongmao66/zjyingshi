@@ -1,6 +1,7 @@
 package com.zjyingshi.app
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -57,7 +58,7 @@ class MainActivity : ComponentActivity() {
             if (userId == null) {
                 try {
                     userRepository.register(deviceId)
-                } catch (_: Exception) { /* 忽略注册失败，后续重试 */ }
+                } catch (e: Exception) { Log.w("MainActivity", "register failed", e) }
             }
         }
 
